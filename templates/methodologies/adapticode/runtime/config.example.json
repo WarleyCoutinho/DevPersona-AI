@@ -1,0 +1,28 @@
+{
+  "listen": { "host": "127.0.0.1", "port": 8090 },
+  "upstreams": [
+    {
+      "name": "fcc",
+      "tier": "cloud",
+      "baseUrl": "http://127.0.0.1:8082"
+    },
+    {
+      "name": "ollama",
+      "tier": "local",
+      "baseUrl": "http://127.0.0.1:11434",
+      "model": "SEU_MODELO_OLLAMA_AQUI",
+      "maxTokensCap": 4096
+    }
+  ],
+  "policy": {
+    "probeTimeoutMs": 15000,
+    "streamIdleMs": 120000,
+    "cooldownMs": {
+      "offline": 30000,
+      "rateLimit": 120000,
+      "quota": 600000,
+      "serverError": 60000,
+      "timeout": 60000
+    }
+  }
+}

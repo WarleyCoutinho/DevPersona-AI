@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ExperienceOutcome {
+  success
+  failure
+  partial
+  unknown
+}
+
+enum ExperienceScope {
+  project
+  developer
+  general
+}
+
+model DeveloperProfile {
+  id                      String       @id @default(cuid())
+  displayName             String
+  preferences             Json         @default("{}")
+  approvedRules           Json         @default("[]")
+  inferredPreferences    Json         @default("[]")
+  createdAt               DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt               DateTime     @updatedAt @db.Timestamptz(3)
+  projects                ReferenceProject[]
+  experiences             Experience[]
+}
+
+model ReferenceProject {
+  id              String           @id @default(cuid())
+  developerId     String
+  name            String
+  localPath       String
+  stack           Json             @default("[]")
+  conventions     Json             @default("{}")
+  projectConfig   Json             @default("{}")
+  lastScannedAt   DateTime?        @db.Timestamptz(3)
+  createdAt       DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime         @updatedAt @db.Timestamptz(3)
+  developer       DeveloperProfile @relation(fields: [developerId], references: [id], onDelete: Cascade)
+  experiences     Experience[]
+  @@index([developerId])
+}
+
+model Experience {
+  id                  String            @id @default(cuid())
+  developerId         String
+  projectId            String?
+  title                String
+  context              String            @db.Text
+  attemptedAction      String            @db.Text
+  outcome              String
+  evidence             Json
+  scope                String            @default("project")
+  approvedByDeveloper  Boolean           @default(false)
+  createdAt            DateTime          @default(now()) @db.Timestamptz(3)
+  developer            DeveloperProfile  @relation(fields: [developerId], references: [id], onDelete: Cascade)
+  project              ReferenceProject? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  @@index([developerId, createdAt])
+  @@index([projectId])
+}

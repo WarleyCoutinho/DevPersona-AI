@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "project": {
+    "name": "DevPersona AI",
+    "description": "Local-first AI coding assistant."
+  },
+  "stack": {
+    "languages": [
+      "TypeScript"
+    ],
+    "backend": [
+      "Node.js",
+      "Fastify",
+      "Prisma",
+      "PostgreSQL",
+      "Zod"
+    ],
+    "frontend": [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui"
+    ],
+    "infrastructure": [
+      "pnpm",
+      "Docker"
+    ]
+  },
+  "standards": {
+    "coding": [
+      "TypeScript strict mode",
+      "Avoid any and unsafe casts"
+    ],
+    "architecture": [
+      "Modular monolith",
+      "Keep personal profile separate from project configuration"
+    ],
+    "testing": [
+      "Add tests for business rules"
+    ],
+    "security": [
+      "Require human approval before file writes"
+    ]
+  },
+  "agent": {
+    "instructions": [
+      "Inspect before changing",
+      "Show a plan and affected files"
+    ],
+    "requireApprovalForWrites": true
+  }
+}
